@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  newsletter: CollectionEntry<'newsletters'>;
+}
+
+const { newsletter } = Astro.props;
+const { title, description, publishDate, author, image, featured, tags } = newsletter.data;
+
+const formattedDate = new Date(publishDate).toLocaleDateString('es-ES', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+});
+---
+
+<article class="card">
+  {image && (
+    <a href={`/newsletters/${newsletter.id}`}>
+      <img 
+        src={image} 
+        alt={title}
+        class="card-image"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+  )}
+  <div class="card-content">
+    <div class="card-date">{formattedDate}</div>
+    <h2 class="card-title">
+      <a href={`/newsletters/${newsletter.id}`}>{title}</a>
+    </h2>
+    <p class="card-description">{description}</p>
+    {(featured || tags.length > 0) && (
+      <div class="card-tags">
+        {featured && <span class="tag featured">Destacado</span>}
+        {tags.map(tag => (
+          <span class="tag">{tag}</span>
+        ))}
+      </div>
+    )}
+  </div>
+</article>

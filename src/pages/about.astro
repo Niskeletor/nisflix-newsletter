@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+
+const features = [
+  {
+    title: '🎬 Novedades de Contenido',
+    description: 'Descubre los últimos estrenos de series y películas añadidos a la plataforma cada semana.'
+  },
+  {
+    title: '🔧 Mejoras del Servicio',
+    description: 'Mantente informado sobre actualizaciones, nuevas funcionalidades y mejoras de rendimiento.'
+  },
+  {
+    title: '⭐ Recomendaciones',
+    description: 'Recibe sugerencias personalizadas basadas en tendencias y contenido popular de la comunidad.'
+  },
+  {
+    title: '📊 Estadísticas',
+    description: 'Datos curiosos sobre el consumo de contenido y las preferencias de la comunidad Nisflix.'
+  }
+];
+
+const stats = [
+  { label: 'Contenido disponible', value: '10,000+' },
+  { label: 'Usuarios activos', value: '50+' },
+  { label: 'Países', value: '3' },
+  { label: 'Uptime', value: '99.9%' }
+];
+---
+
+<Layout 
+  title="Acerca de" 
+  description="Conoce más sobre Nisflix Newsletter, nuestro canal oficial de comunicación interna."
+>
+  <Hero 
+    title="Acerca de Nisflix Newsletter"
+    description="El canal oficial de comunicación interna de nuestra plataforma de streaming."
+    showLatest={false}
+  />
+  
+  <div class="container">
+    <section style="margin-bottom: var(--space-xxl);">
+      <h2 style="font-size: 1.5rem; margin-bottom: var(--space-lg);">¿Qué encontrarás aquí?</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-lg);">
+        {features.map(feature => (
+          <div class="card" style="padding: var(--space-lg);">
+            <h3 style="font-size: 1.1rem; margin-bottom: var(--space-sm);">{feature.title}</h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">
+              {feature.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+    
+    <section style="margin-bottom: var(--space-xxl);">
+      <h2 style="font-size: 1.5rem; margin-bottom: var(--space-lg);">Nisflix en números</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-lg);">
+        {stats.map(stat => (
+          <div style="text-align: center; padding: var(--space-lg); background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+            <div style="font-size: 2rem; font-weight: 800; color: var(--nisflix-red);">{stat.value}</div>
+            <div style="color: var(--text-muted); font-size: 0.9rem; margin-top: var(--space-xs);">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+    
+    <section style="padding: var(--space-xl); background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-tertiary) 100%); border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+      <h2 style="font-size: 1.5rem; margin-bottom: var(--space-md);">Integración con Jellyfin</h2>
+      <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: var(--space-lg);">
+        Esta newsletter está diseñada para integrarse perfectamente con nuestra instancia de Jellyfin. 
+        Puedes acceder a ella directamente desde la interfaz de Jellyfin mediante el plugin 
+        <strong>Custom Tabs</strong>, que añade una pestaña "Novedades" en la barra superior de navegación.
+      </p>
+      <div style="display: flex; gap: var(--space-md); flex-wrap: wrap;">
+        <a href="/newsletters" class="btn btn-primary">Explorar newsletters</a>
+        <a href="/" class="btn btn-secondary">Volver al inicio</a>
+      </div>
+    </section>
+    
+    <section style="margin-top: var(--space-xxl);">
+      <h2 style="font-size: 1.5rem; margin-bottom: var(--space-lg);">Tecnología</h2>
+      <p style="color: var(--text-secondary); line-height: 1.7;">
+        Esta web está construida con <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>, 
+        un generador de sitios estáticos moderno y ultrarrápido. El contenido se escribe en Markdown 
+        y se publica automáticamente mediante un pipeline de CI/CD. El despliegue se realiza en 
+        contenedores Docker para garantizar portabilidad y facilidad de mantenimiento.
+      </p>
+      <div style="margin-top: var(--space-lg); display: flex; gap: var(--space-md); flex-wrap: wrap;">
+        <span class="tag">Astro</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Nginx</span>
+        <span class="tag">Jellyfin</span>
+      </div>
+    </section>
+  </div>
+</Layout>

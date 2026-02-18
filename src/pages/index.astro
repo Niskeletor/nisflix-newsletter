@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import NewsletterCard from '../components/NewsletterCard.astro';
+import SubscriptionParody from '../components/SubscriptionParody.astro';
+import { getCollection } from 'astro:content';
+
+// Obtener newsletters ordenadas por fecha
+const newsletters = await getCollection('newsletters');
+const sortedNewsletters = newsletters.sort((a, b) => 
+  b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+
+// Separar destacados y recientes
+const featuredNewsletters = sortedNewsletters.filter(n => n.data.featured);
+const recentNewsletters = sortedNewsletters.slice(0, 6);
+---
+
+<Layout 
+  title="Inicio" 
+  description="Newsletter oficial de Nisflix. Descubre las últimas novedades, estrenos y contenido destacado de tu plataforma de streaming favorita."
+>
+  <Hero 
+    title="Bienvenido a Nisflix Newsletter"
+    description="Mantente al día con las últimas novedades, estrenos y contenido destacado de nuestra plataforma. Aquí encontrarás toda la información relevante sobre series, películas y mejoras del servicio."
+  />
+  
+  <div class="container">
+    {featuredNewsletters.length > 0 && (
+      <section style="margin-bottom: var(--space-xxl);">
+        <h2 style="font-size: 1.5rem; margin-bottom: var(--space-lg); display: flex; align-items: center; gap: var(--space-sm);">
+          <span style="color: var(--nisflix-red);">★</span>
+          Destacados
+        </h2>
+        <div class="newsletter-grid">
+          {featuredNewsletters.map(newsletter => (
+            <NewsletterCard newsletter={newsletter} />
+          ))}
+        </div>
+      </section>
+    )}
+    
+    <section>
+      <h2 style="font-size: 1.5rem; margin-bottom: var(--space-lg);">Últimas Novedades</h2>
+      <div class="newsletter-grid">
+        {recentNewsletters.map(newsletter => (
+          <NewsletterCard newsletter={newsletter} />
+        ))}
+      </div>
+      
+      {sortedNewsletters.length > 6 && (
+        <div style="text-align: center; margin-top: var(--space-xl);">
+          <a href="/newsletters" class="btn btn-secondary">
+            Ver todas las newsletters
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </a>
+        </div>
+      )}
+    </section>
+    
+    <section style="margin-top: var(--space-xxl); padding: var(--space-xl); background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+      <h2 style="font-size: 1.25rem; margin-bottom: var(--space-md);">¿Qué es Nisflix Newsletter?</h2>
+      <p style="color: var(--text-secondary); line-height: 1.7;">
+        Esta newsletter es el canal oficial de comunicación interna de Nisflix. Aquí publicamos regularmente 
+        información sobre nuevos contenidos añadidos a la plataforma, mejoras en el servicio, 
+        recomendaciones personalizadas y noticias relevantes del mundo del streaming.
+      </p>
+      <div style="margin-top: var(--space-lg); display: flex; gap: var(--space-md); flex-wrap: wrap;">
+        <a href="/about" class="btn btn-secondary">Saber más</a>
+        <a href="/newsletters" class="btn btn-primary">Explorar contenido</a>
+      </div>
+    </section>
+  </div>
+  
+  <!-- Sección de suscripción paródica -->
+  <SubscriptionParody />
+</Layout>

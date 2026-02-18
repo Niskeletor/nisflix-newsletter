@@ -1,0 +1,26 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  showLatest?: boolean;
+}
+
+const { title, description, showLatest = true } = Astro.props;
+---
+
+<section class="hero">
+  <div class="container">
+    <h1 class="hero-title">{title}</h1>
+    {description && <p class="hero-description">{description}</p>}
+    {showLatest && (
+      <div style="margin-top: var(--space-xl);">
+        <a href="/newsletters" class="btn btn-primary">
+          Ver newsletters
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </a>
+      </div>
+    )}
+  </div>
+</section>

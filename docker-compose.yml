@@ -1,0 +1,92 @@
+# NISFLIX NEWSLETTER - Docker Compose
+# Stack completo para producción y desarrollo
+
+version: '3.8'
+
+services:
+  # ============================================
+  # NEWSLETTER SERVICE
+  # ============================================
+  newsletter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - NODE_ENV=production
+    container_name: nisflix-newsletter
+    restart: unless-stopped
+    
+    ports:
+      - "8080:8080"
+    
+    networks:
+      - nisflix-network
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.nisflix-newsletter.rule=Host(`newsletter.nisflix.local`)"
+      - "traefik.http.routers.nisflix-newsletter.entrypoints=web"
+      - "traefik.http.services.nisflix-newsletter.loadbalancer.server.port=8080"
+      # Opcional: HTTPS
+      # - "traefik.http.routers.nisflix-newsletter.entrypoints=websecure"
+      # - "traefik.http.routers.nisflix-newsletter.tls=true"
+    
+    # Límites de recursos (ajustar según necesidad)
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 128M
+        reservations:
+          cpus: '0.1'
+          memory: 64M
+
+  # ============================================
+  # REVERSE PROXY (Opcional - Traefik)
+  # ============================================
+  traefik:
+    image: traefik:v3.0
+    container_name: nisflix-traefik
+    restart: unless-stopped
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--entrypoints.web.address=:80"
+      # - "--entrypoints.websecure.address=:443"
+      # - "--certificatesresolvers.letsencrypt.acme.tlschallenge=true"
+      # - "--certificatesresolvers.letsencrypt.acme.email=admin@nisflix.local"
+      # - "--certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json"
+    ports:
+      - "80:80"
+      - "8081:8080"  # Dashboard de Traefik
+      # - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # - ./letsencrypt:/letsencrypt
+    networks:
+      - nisflix-network
+    profiles:
+      - with-traefik
+
+# ============================================
+# NETWORKS
+# ============================================
+networks:
+  nisflix-network:
+    driver: bridge
+    name: nisflix-network
+
+# ============================================
+# VOLUMES (si se necesitan en el futuro)
+# ============================================
+# volumes:
+#   newsletter-data:
+#     driver: local
